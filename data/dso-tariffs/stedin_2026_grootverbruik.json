@@ -1,0 +1,110 @@
+{
+  "dso": "stedin",
+  "year": 2026,
+  "source_file": "Tarieven_2026_Elektriciteit_Grootverbruik.pdf (Stedin, 'Aansluiting en transport voor grootverbruikers')",
+  "currency": "EUR",
+  "vat_included": false,
+  "scope": "grootverbruik (>3x80A)",
+  "notes": [
+    "Enige van de drie DSO's die zowel het jaar- als het maandbedrag expliciet publiceert voor de periodieke aansluitvergoeding - goede kruiscontrole voor de normalisatielogica.",
+    "Transportvergoeding (vastrecht, kW contract, kWmax) is expliciet per maand, net als Liander (in tegenstelling tot Enexis, dat per jaar rekent).",
+    "kWmax-definitie: hoogste per verbruiksmaand afzonderlijk opgetreden belasting (kW), gemiddelde over 15 minuten tenzij anders overeengekomen - consistent met Liander/Enexis.",
+    "Dubbeltarief normaal geldt ma-vrij 07:00-23:00 uur, exclusief een expliciete lijst feestdagen (Nieuwjaarsdag, 2e Paasdag, Koningsdag, Hemelvaartsdag, 2e Pinksterdag, 1e en 2e Kerstdag) - buiten die uren/dagen geldt dubbeltarief laag.",
+    "Blindverbruik-tarief wordt alleen in rekening gebracht als de arbeidsfactor buiten de met Stedin overeengekomen grenzen valt (art. 2.27 Netcode Elektriciteit) - v1 negeert dit conform eerdere keuze gebruiker.",
+    "Sinds 1-1-2022 valt de provincie Zeeland binnen het Stedin beheergebied (voorheen Enduris)."
+  ],
+  "aansluitvergoeding": {
+    "period": "year_and_month_both_given",
+    "bands": [
+      { "label": "LS (aansluitingen aangelegd vóór 1-1-2007, LS-net)", "category": "LS", "amount_per_year": 75.4000, "amount_per_month": 6.2833 },
+      { "label": "Trafo MS/LS", "min": "3x80A", "max_kva": 175, "amount_per_year": 171.8400, "amount_per_month": 14.3200 },
+      { "label": "MS-distributie", "min_kva": 175, "max_kva": 1750, "amount_per_year": 1505.0000, "amount_per_month": 125.4167 },
+      { "label": "Trafo HS+TS/MS", "min_kva": 1750, "max_kva": 5000, "amount_per_year": 3958.9500, "amount_per_month": 329.9125 },
+      { "label": "Trafo HS+TS/MS", "min_kva": 5000, "max_kva": 10000, "amount_per_year": 17149.0800, "amount_per_month": 1429.0900 },
+      { "label": "TS", "min_kva": 10000, "amount": "maatwerk" }
+    ],
+    "meerlengte_note": "Voor aansluitingen 3-10MVA: extra periodieke aansluitvergoeding voor meerlengte >25m: EUR 13,4400 per meter per jaar."
+  },
+  "transport_categories": [
+    {
+      "category": "LS",
+      "gtv_max_kw": 50,
+      "vastrecht": { "period": "month", "amount": 1.50 },
+      "kw_contract_per_maand": 1.5483,
+      "kwmax_per_maand": null,
+      "kwh_normaal": 0.0749,
+      "kwh_laag": 0.0460,
+      "blindenergie_per_kvarh": 0.0169
+    },
+    {
+      "category": "Trafo MS/LS",
+      "gtv_min_kw": 51,
+      "gtv_max_kw": 150,
+      "vastrecht": { "period": "month", "amount": 36.75 },
+      "kw_contract_per_maand": 3.9308,
+      "kwmax_per_maand": 3.0966,
+      "kwh_normaal": 0.0198,
+      "kwh_laag": 0.0198,
+      "blindenergie_per_kvarh": 0.0169
+    },
+    {
+      "category": "MS",
+      "gtv_min_kw": 151,
+      "gtv_max_kw": 1500,
+      "vastrecht": { "period": "month", "amount": 36.75 },
+      "kw_contract_per_maand": 2.0228,
+      "kwmax_per_maand": 3.0966,
+      "kwh_normaal": 0.0198,
+      "kwh_laag": 0.0198,
+      "blindenergie_per_kvarh": 0.0169
+    },
+    {
+      "category": "Trafo HS+TS/MS",
+      "label": "Trafo HS+TS/MS reserve (max. 600 uur)",
+      "gtv_min_kw": 1500,
+      "reserve": true,
+      "vastrecht": { "period": "month", "amount": 230.00 },
+      "kw_contract_per_maand": 1.8938,
+      "kwmax_per_maand": 1.8326,
+      "kwh_normaal": null,
+      "kwh_laag": null,
+      "blindenergie_per_kvarh": 0.0169
+    },
+    {
+      "category": "Trafo HS+TS/MS",
+      "label": "Trafo HS+TS/MS normaal",
+      "gtv_min_kw": 1500,
+      "reserve": false,
+      "vastrecht": { "period": "month", "amount": 230.00 },
+      "kw_contract_per_maand": 3.7876,
+      "kwmax_per_maand": 5.2943,
+      "kwh_normaal": null,
+      "kwh_laag": null,
+      "blindenergie_per_kvarh": 0.0169
+    },
+    {
+      "category": "TS",
+      "label": "TS reserve (max. 600 uur)",
+      "gtv_min_kw": 1500,
+      "reserve": true,
+      "vastrecht": { "period": "month", "amount": 230.00 },
+      "kw_contract_per_maand": 1.5625,
+      "kwmax_per_maand": 1.4350,
+      "kwh_normaal": null,
+      "kwh_laag": null,
+      "blindenergie_per_kvarh": 0.0169
+    },
+    {
+      "category": "TS",
+      "label": "TS normaal",
+      "gtv_min_kw": 1500,
+      "reserve": false,
+      "vastrecht": { "period": "month", "amount": 230.00 },
+      "kw_contract_per_maand": 3.1250,
+      "kwmax_per_maand": 4.1455,
+      "kwh_normaal": null,
+      "kwh_laag": null,
+      "blindenergie_per_kvarh": 0.0169
+    }
+  ]
+}
