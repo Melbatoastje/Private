@@ -1,0 +1,98 @@
+{
+  "dso": "liander",
+  "year": 2026,
+  "source_file": "Tarieven_voor_aansluiting_en_transport_elektriciteit_2026 (Liander)",
+  "currency": "EUR",
+  "vat_included": false,
+  "scope": "grootverbruik (>3x80A)",
+  "notes": [
+    "Aansluitvergoeding en transport-vastrecht zijn expliciet 'per maand' - in tegenstelling tot Enexis, waar dit per jaar is. Bij normalisatie in de rekenmotor moet dit verschil expliciet gecorrigeerd worden (Liander x12 om op jaarbasis te komen).",
+    "'kW contract' en 'kW max. maand' tarieven zijn expliciet per kW per maand.",
+    "kWh hoog tarief geldt 07:00-23:00 ma-vr in de LS-deelmarkt; overige tijden + weekend = kWh laag. Voor de andere deelmarkten (MS/LS, MS) zijn hoog/laag gelijk (geen tijdsonderscheid effectief). TS/MS,HS/MS en TS kennen geen kWh-tarief uberhaupt (alleen kW-gebaseerde tarieven).",
+    "Teruglevering: geen transportkosten.",
+    "Blindenergie-tarief is voor alle deelmarkten €0,0000 in dit tarievenblad (in tegenstelling tot Enexis, waar dit >0 is) - component dus feitelijk irrelevant voor Liander in 2026, maar veld bewaard voor consistentie.",
+    "Categoriegrenzen (50/136/2000 kW) wijken af van Enexis (50/125/1.500 kW) - bevestigt dat categorie-indeling per DSO apart gemodelleerd moet worden, niet gedeeld."
+  ],
+  "aansluitvergoeding": {
+    "period": "month",
+    "bands": [
+      { "label": "> 3x80A aangesloten op het LS-net", "amount": 5.15 },
+      { "label": "> 3x80A t/m 100 kVA aangesloten op alg. voedingspunt", "min": "3x80A", "max_kva": 100, "amount": 22.09 },
+      { "label": "> 100 kVA t/m 160 kVA aangesloten op alg. voedingspunt", "min_kva": 100, "max_kva": 160, "amount": 24.79 },
+      { "label": "> 160 kVA t/m 630 kVA met trafo en LS-meting", "min_kva": 160, "max_kva": 630, "amount": 88.62 },
+      { "label": "> 630 kVA t/m 1 MVA met trafo en LS-meting", "min_kva": 630, "max_mva": 1, "amount": 88.62 },
+      { "label": "> 1 MVA t/m 2 MVA", "min_mva": 1, "max_mva": 2, "amount": 162.17 },
+      { "label": "> 2 MVA t/m 5 MVA", "min_mva": 2, "max_mva": 5, "amount": 1107.00 },
+      { "label": "> 5 MVA t/m 10 MVA", "min_mva": 5, "max_mva": 10, "amount": 1325.00 },
+      { "label": "> 10 MVA", "min_mva": 10, "amount": "maatwerk" }
+    ]
+  },
+  "meerlengte_aansluitkabel": {
+    "period": "month",
+    "unit": "EUR_per_meter_boven_25m",
+    "bands": [
+      { "min_mva": 3, "max_mva": 10, "amount": 0.29 },
+      { "min_mva": 10, "amount": "maatwerk" }
+    ]
+  },
+  "transport_categories": [
+    {
+      "category": "LS",
+      "label": "LS t/m 50 kW",
+      "gtv_max_kw": 50,
+      "vastrecht": { "period": "month", "amount": 1.50 },
+      "kwh_hoog": 0.0806,
+      "kwh_laag": 0.0430,
+      "kwh_hoog_uren": "07:00-23:00 ma-vr",
+      "kw_contract_per_maand": 1.49,
+      "kwmax_per_maand": null,
+      "blindenergie_per_kvarh": null
+    },
+    {
+      "category": "MS/LS",
+      "label": "MS/LS > 50 t/m 136 kW",
+      "gtv_min_kw": 50,
+      "gtv_max_kw": 136,
+      "vastrecht": { "period": "month", "amount": 36.75 },
+      "kwh_hoog": 0.0226,
+      "kwh_laag": 0.0226,
+      "kw_contract_per_maand": 3.74,
+      "kwmax_per_maand": 3.57,
+      "blindenergie_per_kvarh": 0.0000
+    },
+    {
+      "category": "MS",
+      "label": "MS > 136 t/m 2.000 kW",
+      "gtv_min_kw": 136,
+      "gtv_max_kw": 2000,
+      "vastrecht": { "period": "month", "amount": 36.75 },
+      "kwh_hoog": 0.0226,
+      "kwh_laag": 0.0226,
+      "kw_contract_per_maand": 2.29,
+      "kwmax_per_maand": 3.57,
+      "blindenergie_per_kvarh": 0.0000
+    },
+    {
+      "category": "TS/MS of HS/MS",
+      "label": "TS/MS of HS/MS > 2.000 kW",
+      "gtv_min_kw": 2000,
+      "vastrecht": { "period": "month", "amount": 230.00 },
+      "kwh_hoog": null,
+      "kwh_laag": null,
+      "kw_contract_per_maand": 3.99,
+      "kwmax_per_maand": 6.24,
+      "blindenergie_per_kvarh": 0.0000
+    },
+    {
+      "category": "TS",
+      "label": "TS > 2.000 kW",
+      "gtv_min_kw": 2000,
+      "vastrecht": { "period": "month", "amount": 230.00 },
+      "kwh_hoog": null,
+      "kwh_laag": null,
+      "kw_contract_per_maand": 3.93,
+      "kwmax_per_maand": 5.39,
+      "blindenergie_per_kvarh": 0.0000
+    }
+  ]
+}

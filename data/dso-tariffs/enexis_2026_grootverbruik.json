@@ -1,0 +1,143 @@
+{
+  "dso": "enexis",
+  "year": 2026,
+  "source_file": "PTGZ_Elektriciteit__01012026.pdf",
+  "currency": "EUR",
+  "vat_included": false,
+  "scope": "grootverbruik (>3x80A), standaard aansluitingen",
+  "notes": [
+    "Aansluitvergoeding en vastrecht transportdienst zijn expliciet 'per jaar' (tekst: 'vast bedrag per jaar'); op de rekening verdeeld over 12 maanden.",
+    "'Gecontracteerd transportvermogen per kW' en 'Maximaal transportvermogen per kW' zijn NIET expliciet als jaar- of maandbedrag gelabeld in de brontabel; aangenomen als €/kW/jaar omdat ze in dezelfde tabelsectie staan als de jaarlijkse vastrecht-bedragen. Dit moet bevestigd worden voordat de rekenmotor hierop leunt.",
+    "Rijen 3 en 4 van de aansluitvergoeding-tabel (>1.750kVA-3MVA en >3-6MVA) hebben in de brontabel hetzelfde bedrag (4.804,00) - overgenomen zoals gepubliceerd, niet gecorrigeerd.",
+    "Teruglevering: alleen vastrecht transport, geen variabele transportkosten.",
+    "Blindenergie-component in v1 buiten scope (aanname €0), maar tarief hier bewaard voor later."
+  ],
+  "aansluitvergoeding": {
+    "period": "year",
+    "bands": [
+      { "min": "3x80A", "max_kva": 173, "max_label": "3x250A (173 kVA)", "amount": 401.00 },
+      { "min_kva": 173, "max_kva": 1750, "amount": 1742.00 },
+      { "min_kva": 1750, "max_mva": 3, "amount": 4804.00 },
+      { "min_mva": 3, "max_mva": 6, "amount": 4804.00 },
+      { "min_mva": 6, "max_mva": 10, "amount": 5638.00 },
+      { "min_mva": 6, "max_mva": 10, "variant": "N-0", "amount": "maatwerk" },
+      { "min_kva": 10000, "amount": "maatwerk" }
+    ]
+  },
+  "meerlengte_aansluitkabel": {
+    "period": "year",
+    "unit": "EUR_per_meter_boven_25m",
+    "bands": [
+      { "min_mva": 3, "max_mva": 6, "amount": 6.29 },
+      { "min_mva": 6, "max_mva": 10, "amount": 6.96 },
+      { "min_mva": 6, "max_mva": 10, "variant": "N-0", "amount": "maatwerk" },
+      { "min_mva": 10, "amount": "maatwerk" }
+    ]
+  },
+  "transport_categories": [
+    {
+      "category": "LS",
+      "label": "LS > 3x80A",
+      "gtv_max_kw": 50,
+      "vastrecht": { "period": "year", "amount": 18.00 },
+      "gtv_tariff_per_kw": { "period": "year", "amount": 15.87 },
+      "kwmax_tariff_per_kw": null,
+      "kwh_normaal": 0.0788,
+      "kwh_laag": 0.0413,
+      "blindenergie_per_kvarh": 0.0188
+    },
+    {
+      "category": "MS/LS",
+      "gtv_min_kw": 50,
+      "gtv_max_kw": 125,
+      "vastrecht": { "period": "year", "amount": 441.00 },
+      "gtv_tariff_per_kw": { "period": "year", "amount": 49.26 },
+      "kwmax_tariff_per_kw": 3.66,
+      "kwh_normaal": 0.0247,
+      "kwh_laag": 0.0247,
+      "blindenergie_per_kvarh": 0.0184
+    },
+    {
+      "category": "MS-D",
+      "label": "MS-D (middenspanning distributienet), 125-1500 kW",
+      "gtv_min_kw": 125,
+      "gtv_max_kw": 1500,
+      "vastrecht": { "period": "year", "amount": 441.00 },
+      "gtv_tariff_per_kw": { "period": "year", "amount": 28.91 },
+      "kwmax_tariff_per_kw": 3.66,
+      "kwh_normaal": 0.0247,
+      "kwh_laag": 0.0247,
+      "blindenergie_per_kvarh": 0.0184
+    },
+    {
+      "category": "MS-D",
+      "label": "MS-D (middenspanning distributienet), >1500 kW",
+      "gtv_min_kw": 1500,
+      "vastrecht": { "period": "year", "amount": 441.00 },
+      "gtv_tariff_per_kw": { "period": "year", "amount": 28.91 },
+      "kwmax_tariff_per_kw": 3.66,
+      "kwh_normaal": 0.0184,
+      "kwh_laag": 0.0150,
+      "blindenergie_per_kvarh": 0.0184
+    },
+    {
+      "category": "MS-T",
+      "label": "MS-T (middenspanning transportnet), >1500 kW",
+      "gtv_min_kw": 1500,
+      "vastrecht": { "period": "year", "amount": 441.00 },
+      "gtv_tariff_per_kw": { "period": "year", "amount": 27.37 },
+      "kwmax_tariff_per_kw": 3.06,
+      "kwh_normaal": 0.0184,
+      "kwh_laag": 0.0150,
+      "blindenergie_per_kvarh": 0.0184
+    },
+    {
+      "category": "HS/MS",
+      "label": "HS/MS, max. 600 bedrijfsuren/jaar (reserve)",
+      "gtv_min_kw": 1500,
+      "reserve": true,
+      "vastrecht": { "period": "year", "amount": 2760.00 },
+      "gtv_tariff_per_kw": { "period": "year", "amount": 20.94 },
+      "kwmax_tariff_per_kw": 1.54,
+      "kwh_normaal": null,
+      "kwh_laag": null,
+      "blindenergie_per_kvarh": 0.0184
+    },
+    {
+      "category": "HS/MS",
+      "label": "HS/MS, normaal",
+      "gtv_min_kw": 1500,
+      "reserve": false,
+      "vastrecht": { "period": "year", "amount": 2760.00 },
+      "gtv_tariff_per_kw": { "period": "year", "amount": 41.87 },
+      "kwmax_tariff_per_kw": 4.46,
+      "kwh_normaal": null,
+      "kwh_laag": null,
+      "blindenergie_per_kvarh": 0.0184
+    },
+    {
+      "category": "TS",
+      "label": "TS, max. 600 bedrijfsuren/jaar (reserve)",
+      "gtv_min_kw": 1500,
+      "reserve": true,
+      "vastrecht": { "period": "year", "amount": 2760.00 },
+      "gtv_tariff_per_kw": { "period": "year", "amount": 15.47 },
+      "kwmax_tariff_per_kw": 1.25,
+      "kwh_normaal": null,
+      "kwh_laag": null,
+      "blindenergie_per_kvarh": 0.0184
+    },
+    {
+      "category": "TS",
+      "label": "TS, normaal",
+      "gtv_min_kw": 1500,
+      "reserve": false,
+      "vastrecht": { "period": "year", "amount": 2760.00 },
+      "gtv_tariff_per_kw": { "period": "year", "amount": 30.94 },
+      "kwmax_tariff_per_kw": 3.62,
+      "kwh_normaal": null,
+      "kwh_laag": null,
+      "blindenergie_per_kvarh": 0.0184
+    }
+  ]
+}
