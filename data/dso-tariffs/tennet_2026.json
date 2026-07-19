@@ -9,11 +9,10 @@
   "currency": "EUR",
   "vat_included": false,
   "status": "Geverifieerd via de ACM-rekenmodule (tabblad '5. Tarieven en RV 2026'): controle 'Zijn de tarieven conform voorstel TenneT?' = 'ja'. Dit zijn dus de definitieve, door ACM bevestigde 2026-tarieven, niet slechts een voorstel dat nog kan wijzigen.",
-  "BELANGRIJKE_SCOPE_OPMERKING": [
-    "Deze tarieven gelden ALLEEN voor afnemers met een RECHTSTREEKSE aansluiting op het TenneT-net (EHS 220-380kV of HS 110-150kV). Dit is een klein, apart segment van zeer grote industriele afnemers.",
-    "Grootverbruikers die zijn aangesloten op het net van Enexis, Liander of Stedin (dus binnen de scope van dit project) hebben GEEN direct contract met TenneT en betalen dus GEEN aparte TenneT-regel.",
-    "De kosten die de regionale netbeheerders (DSO's) betalen aan TenneT voor het gebruik van het landelijke net worden door de DSO's doorberekend/verwerkt in hun EIGEN aansluit- en transporttarieven (de 'cascaderende kosten', zie TenneT-toelichting paragraaf over EHS/HS-tarieven).",
-    "CONCLUSIE VOOR DE REKENMOTOR: voor het huidige scope (grootverbruik op Enexis/Liander/Stedin-net) is GEEN aparte TenneT-berekeningsstap nodig - dit zit al verwerkt in de DSO-tarieven die al geparst zijn. Deze TenneT-tabel is alleen relevant als er ooit een los segment 'direct op TenneT aangesloten' wordt toegevoegd."
+  "SCOPE_OPMERKING": [
+    "Deze tarieven gelden ALLEEN voor afnemers met een RECHTSTREEKSE aansluiting op het TenneT-net (EHS 220-380kV of HS 110-150kV) - grote fabrieken/energiebedrijven (bv. staal-, chemie-, aluminium-industrie, grote datacenters, grote centrales/windparken) die qua verbruik/vermogen te groot zijn voor een regionale DSO-aansluiting en daarom rechtstreeks op het landelijke net zitten.",
+    "Grootverbruikers op het net van Enexis, Liander of Stedin (de DSO-route) hebben GEEN direct contract met TenneT; hun DSO verwerkt TenneT's kosten al in de eigen aansluit- en transporttarieven ('cascaderende kosten'). Voor die route dus GEEN aparte TenneT-regel.",
+    "BESLISSING (gebruiker, project): de rekenmotor ondersteunt TWEE aansluitroutes naast elkaar: (1) DSO-route - Enexis/Liander/Stedin-tarieven, geen aparte TenneT-post; (2) TenneT-directe route - deze tabel, GEEN DSO-netbeheerkosten, wel TenneT vastrecht + kW-contract + kWmax-gewogen. Beide routes eindigen bij dezelfde energiebelasting-stap."
   ],
   "tariffs_2026": {
     "EHS": {

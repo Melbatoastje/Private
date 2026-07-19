@@ -10,7 +10,7 @@ niet in git (aangeleverd via chat-upload); dit zijn de geparste datasets.
 | Enexis (DSO) | compleet | `enexis_2026_grootverbruik.json` |
 | Liander (DSO) | compleet | `liander_2026_grootverbruik.json` |
 | Stedin (DSO) | compleet | `stedin_2026_grootverbruik.json` |
-| TenneT (TSO) | compleet, maar **niet nodig voor dit project** (zie hieronder) | `tennet_2026.json` |
+| TenneT (TSO) | compleet, **actieve tweede route** (zie hieronder) | `tennet_2026.json` |
 
 ## Belangrijk: periode-eenheden verschillen per DSO
 
@@ -29,21 +29,32 @@ aangenomen als €/kW/jaar): Enexis MS/LS = €49,26/kW/jaar vs. Liander MS/LS
 aanname dat Enexis' variabele kW-tarieven inderdaad jaarbedragen zijn, al blijft
 het geen 100%-garantie zonder expliciete bevestiging in de brontabel zelf.
 
-## TenneT: geverifieerd, maar niet van toepassing op dit project
+## TenneT: geverifieerd, en actief als tweede aansluitroute
 
 De TenneT-toelichting (bestandsnaam noemt "2025" maar betreft het tarief**voorstel
 voor 2026**) en de bijbehorende ACM-rekenmodule zijn gecheckt. De rekenmodule
 bevestigt expliciet: "Zijn de tarieven conform voorstel TenneT? **ja**" — dit
 zijn dus de definitieve 2026-tarieven, geen voorlopig cijfer dat nog kan wijzigen.
 
-**Maar**: deze TenneT-tarieven gelden alléén voor afnemers met een *rechtstreekse*
-aansluiting op het TenneT-net (EHS 220-380kV of HS 110-150kV) — een klein
-segment zeer grote industriële afnemers. Grootverbruikers op het net van
-Enexis, Liander of Stedin (dit project) hebben geen contract met TenneT; de
-DSO's verwerken hun eigen TenneT-kosten al in hun eigen aansluit- en
-transporttarieven. **Conclusie: er is geen aparte TenneT-berekeningsstap nodig
-in de rekenmotor.** De data is bewaard voor het geval dit project ooit wordt
-uitgebreid naar direct-op-TenneT-aangesloten afnemers.
+Deze TenneT-tarieven gelden alléén voor afnemers met een *rechtstreekse*
+aansluiting op het TenneT-net (EHS 220-380kV of HS 110-150kV) — grote
+fabrieken/energiebedrijven (staal-, chemie-, aluminium-industrie, grote
+datacenters, grote centrales/windparken) die te groot zijn voor een
+regionale DSO-aansluiting. Grootverbruikers op het net van Enexis, Liander
+of Stedin hebben geen contract met TenneT; hun DSO verwerkt TenneT's kosten
+al in de eigen tarieven.
+
+**Besluit:** de rekenmotor ondersteunt daarom twee parallelle aansluitroutes,
+gekozen door de gebruiker vooraf:
+
+1. **DSO-route** — Enexis/Liander/Stedin-tarieven (aansluitvergoeding +
+   transportdienst), zoals hierboven beschreven.
+2. **TenneT-directe route** — geen DSO-netbeheerkosten, in plaats daarvan
+   TenneT's eigen vastrecht + kW-contract (jaar) + kWmax-gewogen (maand/week,
+   afhankelijk van normaal/reserve-categorie).
+
+Beide routes monden uit in dezelfde energiebelasting-stap (en straks dezelfde
+ENTSO-E-leveringsprijs) — alleen de netkosten-berekening verschilt.
 
 ## Categorie-indelingen zijn DSO-specifiek
 
